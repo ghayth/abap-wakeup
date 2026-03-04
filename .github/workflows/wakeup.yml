@@ -19,7 +19,12 @@ jobs:
           HOST="https://payg-dt-tunisia-5t59joa7.eu20.landscape-portal.cloud.sap"
           SERVICE="/sap/opu/odata4/a4clp/mng_sys_hibernate_bnd/srvd/a4clp/mng_sys_hibernate_srv/0001/System('FA163E9283301FD185AA4B3A7EE99276')/com.sap.gateway.srvd.a4clp.mng_sys_hibernate_srv.v0001.resumeSystem?sap-client=100"
 
-          echo "Fetching CSRF token..."
+            echo "Calling service root with token fetch..."
+
+            curl -i -u "$USER:$PASS" \
+              -H "X-CSRF-Token: Fetch" \
+              -H "Accept: application/json" \
+              "$HOST$ROOT"
 
           TOKEN=$(curl -s -u "$USER:$PASS" \
             -H "X-CSRF-Token: Fetch" \
